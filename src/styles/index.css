@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  src: local('Inter'), local('Segoe UI');
+}
+
+:root {
+  color-scheme: dark;
+  /* Default purple accent ramp — src/lib/theme.js overwrites these at runtime
+     to match the user's chosen accent color, but real defaults live here (not
+     just in JS) so the very first paint, before React/JS runs, is already
+     correct instead of flashing an unstyled state. */
+  --accent-50: 243 240 255;
+  --accent-100: 231 224 255;
+  --accent-200: 201 184 255;
+  --accent-300: 169 141 255;
+  --accent-400: 143 108 255;
+  --accent-500: 124 92 255;
+  --accent-600: 106 63 251;
+  --accent-700: 90 46 224;
+  --accent-800: 74 37 184;
+  --accent-900: 60 30 148;
+  --accent-rgb: 124 92 255;
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* TaskFlow ships a single premium AMOLED-dark theme by design — true black so
+   it looks crisp on OLED panels and makes the accent color pop. */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: #000000;
+  color: #e9e9f2;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124,92,255,0.35); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,255,0.55); }
+
+.glass {
+  background: rgba(14, 14, 18, 0.6);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.gold-text {
+  background-image: linear-gradient(110deg, #c9962f 20%, #f4c95d 35%, #ffe9ad 45%, #f4c95d 55%, #c9962f 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3.5s linear infinite;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.draggable-titlebar {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.reduced-motion * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.heatmap-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+@layer components {
+  .input-select {
+    @apply w-full bg-white/5 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 ring-accent-500/50 text-white/90;
+  }
+}
+
+/* Ambient cursor spotlight — a soft accent-colored glow that follows the
+   pointer across the whole window. --cursor-x/--cursor-y are updated from
+   App.jsx on pointer move (rAF-throttled, no React re-renders involved). */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    600px circle at var(--cursor-x) var(--cursor-y),
+    rgb(var(--accent-500) / 0.06),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+.reduced-motion .cursor-glow {
+  display: none;
+}
+
+/* Subtle 3D tilt surface used by useTilt() — perspective lives on the parent
+   so child shadows/content keep their own stacking context. */
+.tilt-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
