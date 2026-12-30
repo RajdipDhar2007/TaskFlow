@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/header.svg" alt="TaskFlow — your productivity command center" width="100%"/>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/hero-still.webp"><img src="docs/art/hero.webp" width="100%" alt="TaskFlow: a violet studio where glass task cards slide from To Do to In Progress to Done, burst into confetti and pay out XP coins into a trophy marked level 12"></picture>
 
-<a href="https://github.com/RajdipDhar2007"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=7C5CFF&center=true&vCenter=true&width=700&lines=Tasks+%C2%B7+Habits+%C2%B7+Focus+%C2%B7+Calendar+%C2%B7+Kanban;Gamified.+Offline-first.+Beautiful.;100%25+local.+Zero+telemetry.+Pure+flow." alt="Typing animation"/></a>
+### Your productivity command center.
+
+Tasks &nbsp;·&nbsp; Habits &nbsp;·&nbsp; Focus &nbsp;·&nbsp; Calendar &nbsp;·&nbsp; Kanban<br>Gamified. Offline-first. 100% local, zero telemetry.
 
 <br/>
 
@@ -21,9 +23,8 @@
 
 </div>
 
----
-
-## ✨ What is TaskFlow?
+<a name="-what-is-taskflow"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-what-still.webp"><img src="docs/art/title-what.webp" width="100%" alt="The flow: What is TaskFlow"></picture>
 
 TaskFlow isn't a boring to-do list — it's a **premium, gamified command center** that lives on your desktop. Plan your day, crush your tasks, lock into deep focus, build habits and watch your XP climb, all in one fast, silky-smooth, offline-first app.
 
@@ -52,7 +53,10 @@ XP, levels, streaks and unlockable achievements — plus real analytics computed
 
 > 🔒 **100% local-first.** Everything lives in one JSON file on your machine. No accounts, no telemetry, no servers.
 
-## 📸 Screenshots
+<a name="-screenshots"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-tour-still.webp"><img src="docs/art/title-tour.webp" width="100%" alt="The tour: Screenshots"></picture>
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/show-still.webp"><img src="docs/art/show.webp" width="100%" alt="A monitor on a midnight desk cycles through real TaskFlow screens: dashboard, kanban, analytics, focus, habits and calendar"></picture>
 
 <div align="center">
 
@@ -90,7 +94,8 @@ XP, levels, streaks and unlockable achievements — plus real analytics computed
 
 </details>
 
-## 🚀 Installation
+<a name="-installation"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-install-still.webp"><img src="docs/art/title-install.webp" width="100%" alt="Install: Installation"></picture>
 
 ### Option A — Installer (recommended)
 Download `TaskFlow-Setup-<version>.exe`, run it and follow the wizard. Choose your install directory and optionally add a desktop shortcut.
@@ -100,7 +105,8 @@ Download `TaskFlow-Portable-<version>.exe` and run it directly — no installati
 
 > Windows SmartScreen may warn about an unrecognized publisher since the app isn't signed with a paid certificate. Click **More info → Run anyway**.
 
-## ⌨️ Keyboard Shortcuts
+<a name="️-keyboard-shortcuts"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-keys-still.webp"><img src="docs/art/title-keys.webp" width="100%" alt="Shortcuts: Keyboard Shortcuts"></picture>
 
 | Shortcut | Action |
 |---|---|
@@ -111,7 +117,8 @@ Download `TaskFlow-Portable-<version>.exe` and run it directly — no installati
 | `Esc` | Close modal / palette |
 | `Alt + Ctrl + T` | Show/hide TaskFlow globally |
 
-## 🧠 Feature Highlights
+<a name="-feature-highlights"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-features-still.webp"><img src="docs/art/title-features.webp" width="100%" alt="Power-ups: Feature Highlights"></picture>
 
 | | |
 |---|---|
@@ -124,10 +131,11 @@ Download `TaskFlow-Portable-<version>.exe` and run it directly — no installati
 | 🎯 **Focus Mode** | Configurable Pomodoro, current-task binding and an animated countdown ring. |
 | 🔥 **Habits** | Daily tracking, streaks and a 90-day GitHub-style heatmap. |
 
-## 🛠️ Development Setup
+<a name="️-development-setup"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-build-still.webp"><img src="docs/art/title-build.webp" width="100%" alt="Build it: Development Setup"></picture>
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/RajdipDhar2007/TaskFlow.git
 cd TaskFlow
 npm install
 ```
@@ -161,7 +169,8 @@ npm run build:win:dir
 
 The renderer never touches the filesystem directly — all persistence goes through `window.taskflow` (exposed via `contextIsolation`-safe `preload.cjs`) to the main-process `Store` class, which does atomic JSON writes to Electron's `userData` directory.
 
-## 💾 Data Storage & Backup
+<a name="-data-storage--backup"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-data-still.webp"><img src="docs/art/title-data.webp" width="100%" alt="Your data: Data Storage & Backup"></picture>
 
 All data — tasks, habits, settings, achievements — lives in a single local JSON file inside your Windows user data folder (`%APPDATA%/TaskFlow/taskflow-data.json`). Writes are atomic (write-to-temp-then-rename) to avoid corruption, and a corrupted file is backed up automatically rather than wiping your data.
 
@@ -176,21 +185,24 @@ TaskFlow works fully offline. It does not collect analytics, does not phone home
 
 Full keyboard navigation, visible focus states, sufficient color contrast, a reduced-motion setting, and tooltips throughout. The app remains fully usable with animations disabled.
 
-## 🩹 Troubleshooting
+<a name="-troubleshooting"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-help-still.webp"><img src="docs/art/title-help.webp" width="100%" alt="Fixes: Troubleshooting"></picture>
 
 - **Notifications aren't appearing** — Check Windows Settings → Notifications → make sure TaskFlow is allowed to show notifications, and that Focus Assist isn't blocking them.
 - **App won't reopen from the tray** — Left-click the tray icon; right-click opens the tray menu.
 - **SmartScreen warning on install** — Expected for apps without a paid code-signing certificate. Click "More info → Run anyway."
 - **Data looks missing after an update** — Check `%APPDATA%/TaskFlow/` for `taskflow-data.json` and any `.corrupt-*` backup files.
 
-## 🗺️ Roadmap
+<a name="️-roadmap"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-road-still.webp"><img src="docs/art/title-road.webp" width="100%" alt="Roadmap"></picture>
 
 - [ ] Cloud sync (optional, opt-in)
 - [ ] Mobile companion app
 - [ ] Custom themes beyond dark / light / AMOLED
 - [ ] Natural-language quick-add ("Call mom tomorrow 5pm")
 
-## 🤝 Contributing
+<a name="-contributing"></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/title-join-still.webp"><img src="docs/art/title-join.webp" width="100%" alt="Join in: Contributing"></picture>
 
 Issues and pull requests are welcome! Please open an issue describing the change before submitting large PRs.
 
@@ -202,25 +214,21 @@ MIT — see [LICENSE](./LICENSE).
 
 Electron · React · Vite · Tailwind CSS · Framer Motion · Recharts · Zustand · Lucide
 
----
-
 <div align="center">
 
 <img src="docs/reel.gif" alt="TaskFlow highlights reel" width="640"/>
 
 <br/><br/>
 
-<a href="https://github.com/RajdipDhar2007/TaskFlow"><img src="docs/star.svg" alt="Star TaskFlow on GitHub" width="420"/></a>
-
 <sub>If TaskFlow helps you get more done, a ⭐ is the best thank-you — it helps other people find it.<br/>Bugs, ideas and feedback are just as welcome — open an issue anytime.</sub>
 
 <br/><br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1500&color=F4C95D&center=true&vCenter=true&width=600&lines=Stay+focused.+Stay+consistent.+Keep+flowing.;Small+tasks.+Big+streaks.+Level+up+daily." alt="Footer tagline"/>
+**Small tasks. Big streaks. Level up daily.**
 
-<br/>
+<a href="https://github.com/RajdipDhar2007/TaskFlow/stargazers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/art/foot-still.webp"><img src="docs/art/foot.webp" width="100%" alt="Add a star: violet letters, a gold star, and a task card reading Star TaskFlow, plus one XP, being ticked off"></picture></a>
 
-<img src="docs/footer.svg" alt="Made with love by RAJDIP DHAR" width="100%"/>
+<sub>The films on this page are 3D scenes built and path traced in Blender for this README. The screens in them play the app's real screenshots. Models and textures from <a href="https://polyhaven.com">Poly Haven</a> (CC0).</sub>
 
 <br/>
 
