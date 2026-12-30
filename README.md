@@ -6,6 +6,8 @@
 
 Tasks &nbsp;·&nbsp; Habits &nbsp;·&nbsp; Focus &nbsp;·&nbsp; Calendar &nbsp;·&nbsp; Kanban<br>Gamified. Offline-first. 100% local, zero telemetry.
 
+<a href="https://github.com/RajdipDhar2007/TaskFlow/releases/latest"><img src="docs/art/download.svg" width="330" alt="Download for Windows. Free .exe for Windows 10 and 11"></a>
+
 <br/>
 
 ![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-7c5cff?style=for-the-badge&logo=windows11&logoColor=white)
